@@ -1,0 +1,32 @@
+# Gera o LuzLocal.xcodeproj com XcodeGen (o Codemagic faz isso sozinho).
+name: LuzLocal
+options:
+  bundleIdPrefix: app.luzlocal
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  LuzLocal:
+    type: application
+    platform: iOS
+    sources:
+      - path: LuzLocal
+    scheme: {}
+    info:
+      path: LuzLocal/Info.plist
+      properties:
+        CFBundleDisplayName: Luz Local
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocalNetworkUsageDescription: O app procura e controla suas lâmpadas na rede Wi‑Fi da casa.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.luzlocal.lampada
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

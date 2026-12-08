@@ -1,0 +1,33 @@
+# Compila um .ipa SEM assinatura. Depois você assina e instala pelo Sideloadly
+# (no Windows), com seu Apple ID grátis. Não precisa de conta de desenvolvedor paga.
+workflows:
+  ios-sideload:
+    name: iOS (IPA para Sideloadly)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Gerar projeto Xcode
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar
+        script: |
+          xcodebuild \
+            -project LuzLocal.xcodeproj \
+            -scheme LuzLocal \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+      - name: Empacotar .ipa
+        script: |
+          rm -rf Payload LuzLocal.ipa
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/LuzLocal.app Payload/
+          zip -qry LuzLocal.ipa Payload
+    artifacts:
+      - LuzLocal.ipa
